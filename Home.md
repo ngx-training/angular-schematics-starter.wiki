@@ -39,7 +39,7 @@
 
 - create `component-generator/index.ts`
 - To save some time, you can reuse a prepared file template for the component
-- You will find the template n `assets/component/generator`
+- You will find the template n `assets/component-generator`
 - Take the template and merge the options into it
 - Finally merge the template in the existing `HostTree`
 
