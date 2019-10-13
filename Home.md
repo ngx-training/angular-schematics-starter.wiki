@@ -12,8 +12,29 @@
 - Describe your schematic by adding a schema.
 
    ```json
+{
+  "$schema": "http://json-schema.org/schema",
+  "id": "...",
+  "title": "...",
+  "type": "object",
+  "description": "...",
+  "properties": { ... }
+}
+```
+- Define, that a parameter needs to be passed to define the name of the component that should be created.
 
-   ```
+  ```json
+  ...
+  "name": {
+    "type": "string",
+    "description": "The name of the Component.",
+    "$default": {
+      "$source": "argv",
+      "index": 0
+    },
+    "x-prompt": "What name would you like to use for the Component?"
+  }
+  ```
 
 - create `component-generator/index.ts`
 - To save some time, you can reuse a prepared file template for the component
