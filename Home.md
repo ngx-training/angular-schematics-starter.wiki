@@ -8,12 +8,12 @@
 
 ## Component schematic
 
-[Test your schematic](./test-schematic)
+- [Test your schematic](./test-schematic)
 
 ## ng-add schematic
 
-[Test your schematic](./test-schematic)
+- [Test your schematic](./test-schematic)
 
 ## ng-update schematic
 
-[Test your schematic](./test-schematic)
+- [Test your schematic](./test-schematic)
