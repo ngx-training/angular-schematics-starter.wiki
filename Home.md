@@ -67,6 +67,7 @@ chain([mergeWith(templates)]);
 
 > We have created a `clean code` template for our components. But we forgot to provide a corresponding template that sets up unit tests. Now, we want to automatically create the missing `spec`-Files. Therefore, we need a `ng-update` schematic that does the migration for us.
 
+- Make sure that `verdaccio` runs on your system
 - Open `package.json` and register the migrations file
 
   ```json
@@ -97,7 +98,8 @@ chain([mergeWith(templates)]);
 - Furthermore, you can use the helper provided in `assets/ng-update/lib.ts` to get all components of the respective project.
 - Create a list of sources (`Source[]`) for each component file that exist.
 - Merge all spec-Templates in the existing `HostTree`
-- Increase the version number in you `package.json` to `2.0.0`
+- Increase the version number in your `package.json` to `2.0.0`
+- Publish your schematics by executing `npm publish dist`
 - In you Angular Application execute `ng update wdc2019`
 - The newest version of your schematics should be downloaded. Afterwards, it should create `*.spec.ts` files for those components that have no test-files, yet.
 
