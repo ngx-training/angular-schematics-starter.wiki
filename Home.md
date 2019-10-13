@@ -12,15 +12,16 @@
 - Describe your schematic by adding a schema.
 
    ```json
-{
-  "$schema": "http://json-schema.org/schema",
-  "id": "...",
-  "title": "...",
-  "type": "object",
-  "description": "...",
-  "properties": { ... }
-}
-```
+   {
+     "$schema": "http://json-schema.org/schema",
+     "id": "...",
+     "title": "...",
+     "type": "object",
+     "description": "...",
+     "properties": { ... }
+   }
+   ```
+
 - Define, that a parameter needs to be passed to define the name of the component that should be created.
 
   ```json
