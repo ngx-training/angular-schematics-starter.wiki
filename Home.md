@@ -89,4 +89,29 @@ chain([mergeWith(templates)]);
    }
    ```
 
+- Create `ng-update/index.ts`
+- To save some time, you can reuse a prepared file template for the component
+- You will find the template n `assets/ng-update`
+- Furthermore, you can use the helper provided in `assets/ng-update/lib.ts` to get all components of the respective project.
+- Create a list of sources (`Source[]`) for each component file that exist.
+- Finally merge all spec-Templates in the existing `HostTree`
 - [Test your schematic](./test-schematic)
+
+### Hints
+
+```ts
+// ...
+import { getAllComponents } from './lib';
+
+const specFileSources = getAllComponents(tree).map(component => {
+  return apply(url('./files'), [
+    applyTemplates({ ...component, ...strings }),
+    move(component.path),
+    forEach(entry => (tree.exists(entry.path) ? null : entry))
+  ]);
+});
+
+// ...
+
+chain(specFileSources.map(source => mergeWith(source)));
+```
