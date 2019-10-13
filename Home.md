@@ -103,6 +103,8 @@ chain([mergeWith(templates)]);
 // ...
 import { getAllComponents } from './lib';
 
+// ...
+
 const specFileSources = getAllComponents(tree).map(component => {
   return apply(url('./files'), [
     applyTemplates({ ...component, ...strings }),
