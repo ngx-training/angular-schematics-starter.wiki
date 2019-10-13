@@ -12,6 +12,7 @@
 - Describe your schematic by adding a schema.
 
    ```json
+   // `component-generator/schema.json`
    {
      "$schema": "http://json-schema.org/schema",
      "id": "...",
@@ -25,6 +26,7 @@
 - Define, that a parameter needs to be passed to define the name of the component that should be created.
 
   ```json
+  // component-generator/schema.json
   ...
   "name": {
     "type": "string",
@@ -37,7 +39,7 @@
   }
   ```
 
-- create `component-generator/index.ts`
+- Create `component-generator/index.ts`
 - To save some time, you can reuse a prepared file template for the component
 - You will find the template n `assets/component-generator`
 - Take the template and merge the options into it
@@ -48,6 +50,7 @@
 ### Hints
 
 ```ts
+// component-generator/index.ts
 apply(url('./files', [ ... ])
 
 applyTemplates({ ...options, ...strings })
@@ -61,5 +64,29 @@ chain([mergeWith(templates)]);
 - [Test your schematic](./test-schematic)
 
 ## ng-update schematic
+
+- Open `package.json` and register the migrations file
+
+  ```json
+  // package.json
+  "ng-update": {
+    "migrations": "./src/migrations.json"
+  }
+  ```
+
+- Create `./src/migrations.json` accordingly and declare a migration schematic
+
+   ```json
+   {
+     "$schema": "../node_modules/@angular-devkit/schematics/collection-schema.json",
+     "schematics": {
+       "migration-v2": {
+         "version": "2.0.0",
+         "description": "Add test file to component",
+         "factory": "./ng-update/index#updateToV2"
+       }
+     }
+   }
+   ```
 
 - [Test your schematic](./test-schematic)
