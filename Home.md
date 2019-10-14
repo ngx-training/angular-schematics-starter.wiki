@@ -134,8 +134,7 @@ chain([mergeWith(templates)]);
 
 ## ng-add schematic
 
-- **@GregorDoroschenko** Hier müssen die Teilnehmer noch ein Angular-Projekt erstellen, indem sie ng-add und später ng-update ausprobieren können. Das sollte in dieser Aufgabe ggf. mit erklärt werden.
-- [Test your schematic](./test-schematic)
+- Cooming soon
 
 ## ng-update schematic
 
