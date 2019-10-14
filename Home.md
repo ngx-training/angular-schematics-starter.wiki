@@ -124,7 +124,7 @@ tree.create();
 
 ```ts
 // component-generator/index.ts
-apply(url('./files', [ ... ]))
+apply(url('./files', [ ... ])
 
 applyTemplates({ ...options, ...strings })
 
@@ -134,7 +134,16 @@ chain([mergeWith(templates)]);
 
 ## ng-add schematic
 
+### Description
+
+> In this task we will create an `ng add`-schematic. The goal is to automate some recurring tasks like: 
+> * Add dependencies to `package.json`
+> * Run `npm install` and install new added dependencies
+> * Create starter component (optional)
+
 ### Pre-requirements
+
+#### Help tools
 
 - Install helper tools for angular: `@schematics/angular`
 
@@ -142,7 +151,124 @@ chain([mergeWith(templates)]);
 npm install @schematics/angular
 ```
 
-- Cooming soon
+#### Verdaccio
+
+- Check if `verdaccio` is installed
+- If not, install:
+
+```
+npm install --global verdaccio
+```
+
+- Open separate shell window and start verdaccio server:
+
+```
+verdaccio
+```
+
+### Task
+
+#### Part 1: Create ng-add schematic
+
+- Create directory for new schematic `ng-add`
+- Create schema definition `ng-add/schema.json`
+
+```json
+   // ng-add/schema.json
+   {
+     "$schema": "http://json-schema.org/schema",
+     "id": "...",
+     "title": "...",
+     "type": "object",
+     "description": "...",
+     "properties": { ... }
+   }
+```
+
+- Define `areYouSure` property of type boolean with x-prompt message, making the user confirm the action:
+
+```json
+    // ng-add/schema.json
+    "areYouSure": {
+      "type": "boolean",
+      "x-prompt": "Are you sure?"
+    }
+```
+
+- Create `ng-add/index.ts`
+- Create new factory `ngAdd` and read `options`. Check if property `areYouSure` is true, then run helper functions. If `areYouSure`-property is false, then abort the action.
+
+```ts
+// ng-add/index.ts
+export function ngAdd(options: Option): Rule {
+  return (tree: Tree, _context: SchematicContext) => {
+    return options.areYouSure ? chain([
+      addPackageJsonDependencies(),
+      installDependencies()
+    ]) : tree;
+  }
+}
+```
+
+- Create factory with name `addPackageJsonDependencies` for adding custom library(`wdc2019`) to `package.json`.
+
+```ts
+// ng-add/index.ts
+function addPackageJsonDependencies(): Rule {
+  return (tree: Tree, context: SchematicContext) => {
+    const dependency: NodeDependency = {
+      type: NodeDependencyType.Default,
+      version: '>=0.0.0',
+      name: 'wdc2019'
+    };
+
+    addPackageJsonDependency(tree, dependency);
+    context.logger.info(`Added "${dependency.name}" into ${dependency.type}`);
+
+    return tree;
+  }
+}
+```
+
+- Create factory with name `installDependencies` for running new `NodePackageInstallTask()`. This task run `npm install` command.
+
+```ts
+// Example: How to run a task
+context.addTask(new NodePackageInstallTask());
+```
+
+- Add ng-add schematic to `collection.json`
+
+#### Part 2: Build and publish to verdaccio
+
+- Start verdaccion in shell
+
+```
+verdaccio
+```
+
+- Build your schematic with `npm run build`
+- Publish your library with:
+
+```
+npm publish dist
+```
+
+#### Part 3: Use your library in angular project
+
+- Create new Angular Project with `ng new <projectNameHere>` or use an existing
+
+- Go into angular project folder and add our schematic
+
+```
+ng add wdc2019
+```
+
+- Test your schematic
+
+```
+schematics wdc2019:logger
+```
 
 ## ng-update schematic
 
