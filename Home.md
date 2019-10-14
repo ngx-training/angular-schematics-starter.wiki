@@ -6,9 +6,78 @@
 - Add Logger-Schematic to `collection.json`
 - [Test your schematic](./test-schematic)
 
+### Hints
+
+```ts
+// logger/index.ts
+export function logger(): Rule {
+  return (_tree: Tree, context: SchematicContext) => {
+    // do some outputs
+  }
+}
+```
+
 ## Prettier schematic
 
+- create `prettier/schema.json`
+- Describe your schematic by adding a schema.
+
+   ```json
+   // `prettier/schema.json`
+   {
+     "$schema": "http://json-schema.org/schema",
+     "id": "...",
+     "title": "...",
+     "type": "object",
+     "description": "...",
+     "properties": { ... }
+   }
+   ```
+
+- Define a parameter that allows the user to specify the path to create the `.prettierrc`-file.
+- This parameter should be not required and should have an alternative behavior for empty parameter
+
+  ```json
+  // prettier/schema.json
+  ...
+  "path": {
+    "type": "string",
+    "description": "Path for prettier generation",
+    "$default": {
+      "$source": "argv",
+      "index": 0
+    },
+    "x-prompt": "Where should be prettier file generated?"
+  }
+  ```
+
+- create `prettier/index.ts`
+- create `PrettierOptions`-interface for matching argv parameters
+- create default content for `.prettierrc` file
+
+   ```ts
+   // prettier/index.ts
+   const PRETTIER_DEFAULT = `{
+      "printWidth": 80,
+      "singleQuote": true,
+      "arrowParens": "avoid"
+   }`;
+   ```
+
+- create `prettier` rule
+- read argv parameter
+- create `.prettierrc`-file with default content
+- check if `.prettierrc`-file already exists and write an error in log
 - [Test your schematic](./test-schematic)
+
+### Hints
+
+```ts
+// prettier/index.ts
+tree.exists();
+
+tree.create();
+```
 
 ## Component schematic
 
