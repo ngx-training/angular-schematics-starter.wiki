@@ -228,6 +228,15 @@ function addPackageJsonDependencies(): Rule {
     return tree;
   }
 }
+
+function installDependencies(): Rule {
+  return (tree: Tree, context: SchematicContext) => {
+    context.addTask(new NodePackageInstallTask());
+    context.logger.info(`🔍 Installing packages...`);
+
+    return tree;
+  }
+}
 ```
 
 - Create factory with name `installDependencies` for running new `NodePackageInstallTask()`. This task run `npm install` command.
