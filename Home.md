@@ -134,6 +134,14 @@ chain([mergeWith(templates)]);
 
 ## ng-add schematic
 
+### Pre-requirements
+
+- Install helper tools for angular: `@schematics/angular`
+
+```
+npm install @schematics/angular
+```
+
 - Cooming soon
 
 ## ng-update schematic
