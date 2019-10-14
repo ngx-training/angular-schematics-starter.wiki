@@ -3,6 +3,8 @@
 Open an additional terminal session and execute the following commands.
 
 ```bash
+npm i --global @angular-devkit/schematics-cli # if not installed globally
+
 npm run build
 cd dist/
 
