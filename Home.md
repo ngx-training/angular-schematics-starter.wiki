@@ -251,7 +251,7 @@ verdaccio
 - Publish your library with:
 
 ```
-npm publish dist
+NPM_CONFIG_REGISTRY=http://localhost:4873 npm publish dist
 ```
 
 #### Part 3: Use your library in angular project
@@ -261,6 +261,8 @@ npm publish dist
 - Go into angular project folder and add our schematic
 
 ```
+# In your Angular project
+npm set registry http://localhost:4873/ # use local registry
 ng add wdc2019
 ```
 
