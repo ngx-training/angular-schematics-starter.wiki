@@ -1,6 +1,10 @@
 ## Logging schematic
 
-- Please check the following [Guide](./test-schematic) to see how schematics can be tested locally.
+- create `logger/index.ts`
+- create `logger` Rule
+- This rule should print log message to console
+- Add Logger-Schematic to `collection.json`
+- [Test your schematic](./test-schematic)
 
 ## Prettier schematic
 
