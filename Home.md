@@ -124,7 +124,7 @@ tree.create();
 
 ```ts
 // component-generator/index.ts
-apply(url('./files', [ ... ])
+apply(url('./files', [ ... ]))
 
 applyTemplates({ ...options, ...strings })
 
